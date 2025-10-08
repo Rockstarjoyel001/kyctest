@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+ <link href="https://fonts.googleapis.com/css2?family=Saira&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Customer Registration Form</title>
+<style>
+/* ==================== General Body & Container ==================== */
+body {
+   font-family: 'Bookman Old Style', serif;
+   /* font-family: 'Saira', sans-serif; */
+    background-color: #353535;
+    margin: 0;
+    padding: 20px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color:#134f83 #f0f0f0;
+}
+*::-webkit-scrollbar {
+    width: 12px;
+}
+*::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+*::-webkit-scrollbar-thumb {
+    background-color: #134f83;
+    border-radius: 6px;
+    border: 3px solid #f0f0f0;
+}
+
+
+.back-button {
+  background-color:#353535 !important;
+  border: none;
+  border-radius: 50%;
+  padding: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.back-button:hover {
+  box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+  transform: scale(1.05);
+}
+
+.back-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+}
+
+.back-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.form-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* ==================== Form Sections ==================== */
+.form-subheading {
+    display: flex;
+    margin-bottom: 30px;
+    page-break-inside: avoid;
+}
+
+.subheading-title {
+    width: 220px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #2c3e50;
+    padding-top: 8px;
+}
+
+.subheading-box {
+    flex: 1;
+    background-color: #f9fafc;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #d1d8e0;
+}
+
+.subheading-box label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+.subheading-box input,
+.subheading-box select,
+.subheading-box textarea {
+    width: 90%;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    border: 1px solid #cbd6e2;
+    font-size: 14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.subheading-box input:focus,
+.subheading-box select:focus,
+.subheading-box textarea:focus {
+    border-color: #0077cc;
+    box-shadow: 0 0 5px rgba(0,119,204,0.3);
+    outline: none;
+}
+
+/* ==================== Ownership Table ==================== */
+/* ==================== Ownership Table ==================== */
+.ownership-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    table-layout: fixed; /* Makes columns uniform */
+}
+
+.ownership-table th,
+.ownership-table td {
+    border: 1px solid #ccc;
+    padding: 8px 10px; /* Reduced padding for editable cells */
+    font-size: 14px;   /* Slightly smaller font for typing */
+    min-width: 120px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ownership-table th {
+    background-color: #e3e7ed;
+    font-weight: 600;
+    text-align: left;
+}
+
+.ownership-table td {
+    background-color: #fff;
+    cursor: text;
+    padding: 6px 8px; /* smaller padding for typing */
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* When cell is being edited (focused) */
+.ownership-table td:focus {
+    outline: 2px solid #0077cc;
+    background-color: #eef6ff;
+    padding: 4px 6px; /* even smaller padding when editing */
+    font-size: 14px;
+}
+
+
+/* Add Row Button */
+.add-row-btn {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: #0077cc;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-row-btn:hover {
+    background-color: #005fa3;
+}
+
+/* Submit Button */
+.submit-btn {
+    display: block;
+    width: 200px;
+    margin: 20px auto 0 auto;
+    padding: 12px 0;
+    background-color: #0077cc;
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #005fa3;
+}
+
+/* Checkbox alignment */
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.checkbox-row input[type="checkbox"] {
+  margin-top: 3px; /* align with label text */
+  width: 18px;
+  height: 18px;
+  accent-color: #0077cc; /* modern blue check */
+}
+
+.checkbox-row label {
+  flex: 1;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 600px) {
+    .form-subheading {
+        flex-direction: column;
+    }
+    .subheading-title {
+        margin-bottom: 10px;
+    }
+}
+
+/* ==================== Print Styles ==================== */
+@media print {
+    body {
+        background-color: #fff;
+        padding: 0;
+    }
+    .form-container {
+        box-shadow: none;
+        padding: 20px;
+        border: 1px solid #000;
+    }
+    .subheading-box {
+        border: 1px solid #000;
+        background-color: #fff;
+        padding: 15px;
+    }
+    .ownership-table th,
+    .ownership-table td {
+        border: 1px solid #000;
+    }
+    .submit-btn, .add-row-btn {
+        display: none;
+    }
+}
+
+
+
+#risk-score-section label:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  /* Optional: Only allow one checkbox selected (like radio) */
+  #risk-score-section input[type="checkbox"].single-select {
+    accent-color: #0077cc;
+  }
+
+</style>
+</head>
+<body>
+
+<button class="back-button" onclick="goBack()">
+  <img src="/FRONTEND/admin/assets/close.png" alt="Back" style="width:20px; height:20px;">
+</button>
+
+
+<div class="form-container">
+
+
+<!-- <div style="display:flex;justify-content:center;margin:30px 0;"><h2 style="font-family:Arial,sans-serif;font-size:32px;font-weight:700;color:#0077cc;text-transform:uppercase;letter-spacing:1px;text-shadow:1px 1px 2px rgba(0,0,0,0.1);border-bottom:3px solid #0077cc;padding-bottom:6px;white-space:nowrap;">Corporate Customer Registration Form For WPS/VAT</h2></div> -->
+<div style="display:flex;justify-content:center;margin:30px 0;">
+  <h2 style="font-family:Arial,sans-serif;font-weight:700;color:#0077cc;text-transform:uppercase;letter-spacing:1px;text-shadow:1px 1px 2px rgba(0,0,0,0.1);border-bottom:3px solid #0077cc;padding-bottom:6px;white-space:nowrap;font-size:clamp(18px, 5vw, 32px);margin:0;">
+    Corporate Customer Registration Form For WPS/VAT
+  </h2>
+</div>
+
+
+
+
+
+
+
+  <!-- Section 1: Corporate Customer Details -->
+  <div class="form-subheading">
+    <div class="subheading-title">Corporate Customer Details</div>
+    <div class="subheading-box">
+      <label for="legal-status">Legal Status</label>
+  <select id="legal-status" name="legalStatus">
+    <option value="">Select Legal Status</option>
+    <option value="sole-establishment">Sole Establishment</option>
+    <option value="sole-proprietorship">Sole Proprietorship</option>
+    <option value="civil-company">Civil Company</option>
+    <option value="general-partnership">General Partnership</option>
+    <option value="limited-partnership">Limited Partnership</option>
+    <option value="limited-liability-company">Limited Liability Company (LLC)</option>
+    <option value="public-joint-stock-company">Public Joint Stock Company (PJSC)</option>
+    <option value="private-joint-stock-company">Private Joint Stock Company (PrJSC)</option>
+    <option value="simple-commandite">Simple Commandite Company</option>
+    <option value="freezone-company">Free Zone Company (FZC)</option>
+    <option value="freezone-llc">Free Zone Limited Liability Company (FZ LLC)</option>
+    <option value="freezone-establishment">Free Zone Establishment (FZE)</option>
+    <option value="branch-of-foreign-company">Branch of Foreign Company</option>
+    <option value="representative-office">Representative Office</option>
+    <option value="holding-company">Holding Company</option>
+    <option value="joint-venture">Joint Venture</option>
+    <option value="franchise">Franchise</option>
+    <option value="offshore-company">Offshore Company</option>
+    <option value="other">Other</option>
+</select>
+
+      </select>
+
+      <label for="company-name">Company Name (as per Trade/Professional License)</label>
+      <input type="text" id="company-name" name="companyName" placeholder="Enter Company Name">
+
+      <label for="trade-name">Trade Name</label>
+      <input type="text" id="trade-name" name="tradeName" placeholder="Enter Trade Name">
+
+      <label for="business-activity">Business Activity</label>
+      <input type="text" id="business-activity" name="businessActivity" placeholder="Enter Business Activity">
+    </div>
+  </div>
+
+  <!-- Section 2: Registered/Physical Address -->
+  <div class="form-subheading">
+    <div class="subheading-title">Registered/Physical Address</div>
+    <div class="subheading-box">
+      <label for="office-no">Office/Shop No</label>
+      <input type="text" id="office-no" name="officeNo" placeholder="Enter Office/Shop No">
+
+      <label for="building-name">Building Name</label>
+      <input type="text" id="building-name" name="buildingName" placeholder="Enter Building Name">
+
+      <label for="area-name">Area Name</label>
+      <input type="text" id="area-name" name="areaName" placeholder="Enter Area Name">
+
+      <label for="street-name">Street Name</label>
+      <input type="text" id="street-name" name="streetName" placeholder="Enter Street Name">
+
+      <label for="landmark">Landmark</label>
+      <input type="text" id="landmark" name="landmark" placeholder="Enter Landmark">
+
+      <label for="city">City</label>
+      <input type="text" id="city" name="city" placeholder="Enter City">
+
+      <label for="po-box">P.O. Box</label>
+      <input type="text" id="po-box" name="poBox" placeholder="Enter P.O. Box">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter Email">
+
+      <label for="emirates">Emirates</label>
+      <input type="text" id="emirates" name="emirates" placeholder="Enter Emirates">
+
+      <label for="tel-no">Tel No</label>
+      <input type="tel" id="tel-no" name="telNo" placeholder="Enter Telephone Number">
+
+      <label for="website">Website</label>
+      <input type="text" id="website" name="website" placeholder="Enter Website URL">
+    </div>
+  </div>
+
+  <!-- Section 3: Incorporation / Establishment Details -->
+  <div class="form-subheading">
+    <div class="subheading-title">Incorporation / Establishment Details</div>
+    <div class="subheading-box">
+      <label for="license-no">License No</label>
+      <input type="text" id="license-no" name="licenseNo" placeholder="Enter License Number">
+
+      <label for="place-of-issue">Place of Issue</label>
+      <input type="text" id="place-of-issue" name="placeOfIssue" placeholder="Enter Place of Issue">
+
+      <!-- <label for="issue-date">Issue Date</label>
+      <input type="date" id="issue-date" name="issueDate"> -->
+
+      <label for="expiry-date">Expiry Date</label>
+      <input type="date" id="expiry-date" name="expiryDate">
+
+      <label for="date-of-incorporation">Date of Incorporation</label>
+      <input type="date" id="date-of-incorporation" name="dateOfIncorporation">
+
+      <label for="issuing-authority">Issuing Authority</label>
+      <input type="text" id="issuing-authority" name="issuingAuthority" placeholder="Enter Issuing Authority">
+
+      <label for="vat-registration">VAT Registration Number</label>
+      <input type="text" id="vat-registration" name="vatRegistration" placeholder="Enter VAT Registration Number">
+
+      <label for="fban-freezone">MOL/Freezone No.</label>
+      <input type="text" id="fban-freezone" name="fbanFreezone" placeholder="Enter FBAN/MOL/Freezone No.">
+
+      <label for="years-in-business">Number of Years in Business</label>
+      <input type="number" id="years-in-business" name="yearsInBusiness" placeholder="Enter Number of Years">
+    </div>
+  </div>
+
+  <!-- Section 4: Ownership Details -->
+   <!-- Ownership Details -->
+<div class="form-subheading">
+  <div class="subheading-title">Ownership Details</div>
+  <div class="subheading-box">
+    <table class="ownership-table" id="ownership-table">
+      <colgroup>
+        <col style="width: 25%;">
+        <col style="width: 20%;">
+        <col style="width: 20%;">
+        <col style="width: 20%;">
+        <col style="width: 10%;"> <!-- % Share narrower -->
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Name of Owner</th>
+          <th>Ownership Status <br><small>(Partner / Manager)</small></th>
+          <th>Nationality</th>
+          <th>ID Type & No</th>
+          <th>% <small>Share</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="add-row-btn" onclick="addRow()">Add Row</button>
+  </div>
+</div>
+
+
+<div class="form-subheading">
+  <div class="subheading-title" style="font-weight:600; font-size:18px; margin-bottom:10px;">Authorized Representative Details</div>
+  <div class="subheading-box">
+    <table class="ownership-table" id="specimen-table" style="width:100%; border-collapse: collapse;">
+      <colgroup>
+        <col style="width: 30%;">
+        <col style="width: 25%;">
+        <col style="width: 20%;">
+        <col style="width: 25%;">
+      </colgroup>
+      <thead>
+        <tr style="background-color:#f0f8ff;">
+          <th style="border:1px solid #ccc; padding:8px;">Name of Employee</th>
+          <th style="border:1px solid #ccc; padding:8px;">Designation</th>
+          <th style="border:1px solid #ccc; padding:8px;">ID Type & No</th>
+          <th style="border:1px solid #ccc; padding:8px;">Specimen Signature</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td contenteditable="true" style="border:1px solid #ccc; padding:8px;"></td>
+          <td contenteditable="true" style="border:1px solid #ccc; padding:8px;"></td>
+          <td contenteditable="true" style="border:1px solid #ccc; padding:8px;"></td>
+          <td style="border:1px solid #ccc; padding:8px; text-align:center;">
+            <canvas id="specimen-canvas-1" class="specimen-canvas" width="170" height="100" 
+                    style="border:1px solid #ccc; border-radius:4px; cursor:crosshair;"></canvas>
+            <br>
+            <button type="button" class="specimen-clear" data-canvas-id="specimen-canvas-1" 
+                    style="background-color:#0077cc; color:#fff; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; margin-top:5px;"
+                    onclick="clearSpecimenCanvas(this)">Clear</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <button type="button" style="margin-top:10px; padding:6px 12px; background-color:#0077cc; color:#fff; border:none; border-radius:4px; cursor:pointer;" onclick="addSpecimenRow()">Add Row</button>
+  </div>
+</div>
+
+
+<div class="form-subheading">
+  <div class="subheading-title" style="font-weight:600; font-size:18px; margin-bottom:10px;">Authorized Signatory Details</div>
+  <div class="subheading-box">
+    <table class="ownership-table" id="authorized-signatory-table" style="width:100%; border-collapse: collapse;">
+      <colgroup>
+        <col style="width: 35%;">
+        <col style="width: 30%;">
+        <col style="width: 35%;">
+      </colgroup>
+      <thead>
+        <tr style="background-color:#f0f8ff;">
+          <th style="border:1px solid #ccc; padding:8px;">Name</th>
+          <th style="border:1px solid #ccc; padding:8px;">Designation</th>
+          <th style="border:1px solid #ccc; padding:8px;">Signature</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td contenteditable="true" style="border:1px solid #ccc; padding:8px;"></td>
+          <td contenteditable="true" style="border:1px solid #ccc; padding:8px;"></td>
+          <td style="border:1px solid #ccc; padding:8px; text-align:center;">
+            <canvas id="authorized-signatory-canvas-1" class="authorized-signatory-canvas" width="240" height="100" 
+                    style="border:1px solid #ccc; border-radius:4px; cursor:crosshair;"></canvas>
+            <br>
+            <button type="button" class="authorized-signatory-clear" data-canvas-id="authorized-signatory-canvas-1" 
+                    style="background-color:#0077cc; color:#fff; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; margin-top:5px;"
+                    onclick="clearAuthorizedSignatoryCanvas(this)">Clear</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <button type="button" style="margin-top:10px; padding:6px 12px; background-color:#0077cc; color:#fff; border:none; border-radius:4px; cursor:pointer;" onclick="addAuthorizedSignatoryRow()">Add Row</button>
+  </div>
+</div>
+
+
+<div class="form-subheading">
+  <div class="subheading-title">Contact Person Details</div>
+  <div class="subheading-box">
+    <label for="contact-name">Name</label>
+    <input type="text" id="contact-name" name="contactName" placeholder="Enter Name">
+
+    <label for="contact-designation">Designation</label>
+    <input type="text" id="contact-designation" name="contactDesignation" placeholder="Enter Designation">
+
+    <label for="contact-telephone">Telephone</label>
+    <input type="tel" id="contact-telephone" name="contactTelephone" placeholder="Enter Telephone Number">
+
+    <label for="contact-email">Email</label>
+    <input type="email" id="contact-email" name="contactEmail" placeholder="Enter Email">
+
+    <label for="contact-mobile">Mobile No</label>
+    <input type="tel" id="contact-mobile" name="contactMobile" placeholder="Enter Mobile Number">
+  </div>
+</div>
+
+
+<!-- Local Bank Details -->
+<div class="form-subheading">
+  <div class="subheading-title">Local Bank Details</div>
+  <div class="subheading-box">
+    <label for="iban1">IBAN Number</label>
+    <input type="text" id="iban1" name="iban1" placeholder="Enter IBAN Number">
+
+    <label for="bank1">Bank Name</label>
+    <input type="text" id="bank1" name="bank1" placeholder="Enter Bank Name">
+
+    <label for="branch1">Branch Name</label>
+    <input type="text" id="branch1" name="branch1" placeholder="Enter Branch Name">
+
+    <!-- <label for="iban2">IBAN Number</label>
+    <input type="text" id="iban2" name="iban2" placeholder="Enter IBAN Number">
+
+    <label for="bank2">Bank Name</label>
+    <input type="text" id="bank2" name="bank2" placeholder="Enter Bank Name">
+
+    <label for="branch2">Branch Name</label>
+    <input type="text" id="branch2" name="branch2" placeholder="Enter Branch Name"> -->
+  </div>
+</div>
+
+
+<!-- Certification Statement -->
+<div class="form-subheading">
+  <div class="subheading-title">Authorized Signatory</div>
+  <div class="subheading-box" style="display: flex; gap: 30px; flex-wrap: wrap;">
+    
+    <!-- Left Side: Signature -->
+    <div style="flex: 1; min-width: 300px;">
+      <label for="signatory-canvas">Signature</label>
+      <canvas id="signatory-canvas" width="350" height="150" style="border:1px solid #ccc; border-radius:5px;"></canvas>
+      <button type="button" class="add-row-btn" style="margin-top:5px;" onclick="clearSignature()">Clear Signature</button>
+      <small>Draw your signature here</small>
+    </div>
+    
+    <!-- Right Side: Name, Designation, Company Stamp -->
+    <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 10px;">
+      <label for="signatory-name">Name</label>
+      <input type="text" id="signatory-name" name="signatoryName" placeholder="Enter Name">
+
+      <label for="signatory-designation">Designation</label>
+      <input type="text" id="signatory-designation" name="signatoryDesignation" placeholder="Enter Designation">
+
+      <label for="company-stamp">Company Stamp</label>
+      <input type="file" id="company-stamp" name="companyStamp" accept="image/*" onchange="previewStamp(event)">
+      
+      <!-- Display uploaded stamp -->
+      <div style="margin-top:5px;">
+        <img id="stamp-preview" src="" alt="Company Stamp Preview" style="max-width: 100%; max-height: 150px; border:1px solid #ccc; border-radius:5px; display:none;">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- AML/CFT Heading and Message -->
+<div style="page-break-before: always;"></div> <!-- Start new page when printing -->
+
+<div class="form-container">
+  <h2>QUESTIONNAIRE – AML/CFT LAWS & REGULATIONS</h2>
+
+  <div class="form-subheading">
+    <div class="subheading-box" style="flex: 1;">
+      <p>
+        To,<br>
+        The Chief Compliance Officer,<br>
+        Orient Exchange Co. (L.L.C),<br>
+        United Arab Emirates.<br><br>
+        We undertake to comply with the UAE AML/CFT laws and regulations concerning Money Laundering and Terrorist Financing by answering the following due diligence questionnaire.
+      </p>
+    </div>
+  </div>
+
+  <!-- You can add actual questions / fields below this section -->
+</div>
+
+<div class="form-subheading">
+  <div class="subheading-box" style="flex: 1;">
+    <div id="aml-questions-container">
+      <!-- Questions will be loaded here dynamically -->
+    </div>
+  </div>
+</div>
+
+
+<!-- Fund Transfer Question -->
+<div class="form-subheading">
+  <div class="subheading-box" style="flex: 1;">
+    <div style="margin-bottom: 15px;">
+      <label style="font-weight: 600; display: block; margin-bottom: 6px;">
+        How do you transfer the funds to Orient Exchange Co. (L.L.C) for processing?
+      </label>
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
+        <!-- Cash -->
+        <div style="display: flex; align-items: center;">
+          <input type="checkbox" id="transfer-cash" name="fundTransfer" value="Cash">
+          <label for="transfer-cash" style="margin-left:5px;">Cash</label>
+        </div>
+        <!-- Online Transfer -->
+        <div style="display: flex; align-items: center;">
+          <input type="checkbox" id="transfer-online" name="fundTransfer" value="Online Transfer">
+          <label for="transfer-online" style="margin-left:5px;">Online Transfer</label>
+        </div>
+        <!-- Cheque -->
+        <div style="display: flex; align-items: center;">
+          <input type="checkbox" id="transfer-cheque" name="fundTransfer" value="Cheque">
+          <label for="transfer-cheque" style="margin-left:5px;">Cheque</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section: For WPS Customers -->
+<div class="form-subheading">
+  <div class="subheading-title">For WPS Customers</div>
+  <div class="subheading-box">
+    <label for="num-employees">Number of employees whose salaries are processed through Orient Exchange Co. (L.L.C)</label>
+    <input type="number" id="num-employees" name="numEmployees" placeholder="Enter number of employees">
+
+    <label for="aggregate-salary">Aggregate salary amount of all employees</label>
+    <input type="number" id="aggregate-salary" name="aggregateSalary" placeholder="Enter total salary amount">
+  </div>
+</div>
+
+<!-- Section: Annual WPS Activity -->
+<div class="form-subheading">
+  <div class="subheading-title">Annual Activity (Expected WPS amount to be utilized annually for salary disbursal)</div>
+  <div class="subheading-box">
+
+    <label for="wps-no-transactions">No. of Transactions</label>
+    <input type="number" id="wps-no-transactions" name="wpsNoTransactions" placeholder="Enter number of transactions">
+
+    <label for="wps-transactions-up-to-100k">Up to 100K</label>
+    <input type="number" id="wps-transactions-up-to-100k" name="wpsTransUpTo100k" placeholder="Enter number of transactions">
+
+    <label for="wps-transactions-101k-500k">101K - 500K</label>
+    <input type="number" id="wps-transactions-101k-500k" name="wpsTrans101k500k" placeholder="Enter number of transactions">
+
+    <label for="wps-transactions-501k-1m">501K - 1M</label>
+    <input type="number" id="wps-transactions-501k-1m" name="wpsTrans501k1M" placeholder="Enter number of transactions">
+
+    <label for="wps-transactions-1m-1-5m">1M - 1.5M</label>
+    <input type="number" id="wps-transactions-1m-1-5m" name="wpsTrans1M15M" placeholder="Enter number of transactions">
+
+    <label for="wps-transactions-above-1-5m">Above 1.5M</label>
+    <input type="number" id="wps-transactions-above-1-5m" name="wpsTransAbove15M" placeholder="Enter number of transactions">
+  </div>
+</div>
+<!-- Section: Annual VAT Activity -->
+<div class="form-subheading">
+  <div class="subheading-title">Annual Activity (Expected annual VAT amount)</div>
+  <div class="subheading-box">
+
+    <label for="vat-no-transactions">No. of Transactions</label>
+    <input type="number" id="vat-no-transactions" name="vatNoTransactions" placeholder="Enter number of transactions">
+
+    <label for="vat-transactions-up-to-100k">Up to 100K</label>
+    <input type="number" id="vat-transactions-up-to-100k" name="vatTransUpTo100k" placeholder="Enter number of transactions">
+
+    <label for="vat-transactions-101k-500k">101K - 500K</label>
+    <input type="number" id="vat-transactions-101k-500k" name="vatTrans101k500k" placeholder="Enter number of transactions">
+
+    <label for="vat-transactions-501k-1m">501K - 1M</label>
+    <input type="number" id="vat-transactions-501k-1m" name="vatTrans501k1M" placeholder="Enter number of transactions">
+
+    <label for="vat-transactions-1m-1-5m">1M - 1.5M</label>
+    <input type="number" id="vat-transactions-1m-1-5m" name="vatTrans1M15M" placeholder="Enter number of transactions">
+
+    <label for="vat-transactions-above-1-5m">Above 1.5M</label>
+    <input type="number" id="vat-transactions-above-1-5m" name="vatTransAbove15M" placeholder="Enter number of transactions">
+  </div>
+</div>
+
+
+<!-- Declaration -->
+<div class="form-subheading" style="margin-top:20px;">
+  <div class="subheading-title">Declaration</div>
+  <div class="subheading-box">
+    <p style="margin:0; font-size:14px; line-height:1.5;">
+      <strong>
+        By signing this questionnaire, I/we hereby confirm that the given data/information is correct and true.
+      </strong>
+    </p>
+  </div>
+</div>
+
+<!-- Authorized Signatory Section -->
+<div class="form-subheading" style="margin-top:20px;">
+  <div class="subheading-title">Authorized Signatory</div>
+  <div class="subheading-box" style="display:flex; flex-wrap:wrap; gap:30px;">
+
+    <!-- Left side: Signature -->
+    <div style="flex:2; min-width:280px; text-align:center;">
+      <label for="signature-pad" style="font-weight:600; display:block; margin-bottom:5px;">Signature:</label>
+      <canvas id="signature-pad" width="400" height="150" 
+              style="border:1px solid #ccc; border-radius:5px; display:block; margin:0 auto 10px; cursor:crosshair;"></canvas>
+      <button type="button" onclick="resetSignature()" 
+              style="padding:6px 12px; background:#0077cc; color:#fff; border:none; border-radius:4px; cursor:pointer;">
+        Clear Signature
+      </button>
+    </div>
+
+    <!-- Right side: Name, Designation, Stamp -->
+    <div style="flex:1; min-width:280px;">
+      <label for="sig-name" style="font-weight:600;">Name:</label>
+      <input type="text" id="sig-name" name="sigName" placeholder="Enter name" 
+             style="width:100%; margin-bottom:10px; padding:6px; border:1px solid #ccc; border-radius:4px;">
+
+      <label for="sig-role" style="font-weight:600;">Designation:</label>
+      <input type="text" id="sig-role" name="sigRole" placeholder="Enter designation" 
+             style="width:100%; margin-bottom:10px; padding:6px; border:1px solid #ccc; border-radius:4px;">
+
+      <label for="company-stamp-file" style="font-weight:600;">Company Stamp:</label>
+      <input type="file" id="company-stamp-file" name="companyStampFile" accept="image/*" onchange="showStampPreview(event)" 
+             style="margin-bottom:10px; display:block;">
+
+      <img id="company-stamp-preview" alt="Stamp Preview" 
+           style="max-width:200px; max-height:200px; display:none; border:1px solid #ccc; padding:5px; border-radius:5px;">
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Page Break for Next Page -->
+<div style="page-break-before: always;"></div>
+
+<!-- Site Visit Report Section -->
+<h2 style="margin-top:40px; text-align:center; color:#2c3e50;">
+  Site Visit Report <br>
+  <small style="font-weight:normal; font-size:14px; color:#555;">(For Orient Exchange Co.(L.LC) Office Use Only)</small>
+</h2>
+
+<div class="form-subheading">
+  <div class="subheading-title">Site Visit Review</div>
+  <div class="subheading-box">
+    <label for="site-company-name">Company Name</label>
+    <input type="text" id="site-company-name" name="siteCompanyName" placeholder="Enter company name">
+
+    <label for="site-visited-by">Site Visited By</label>
+    <input type="text" id="site-visited-by" name="siteVisitedBy" placeholder="Enter name of site visitor">
+
+    <label for="site-date">Date</label>
+    <input type="date" id="site-date" name="siteDate">
+
+    <label for="site-time">Time</label>
+    <input type="time" id="site-time" name="siteTime">
+
+    <label for="interviewed-officials">Interviewed Officials / Name</label>
+    <input type="text" id="interviewed-officials" name="interviewedOfficials" placeholder="Enter interviewed officials">
+
+    <label for="next-visit-date">Next Site Visit Due Date</label>
+    <input type="date" id="next-visit-date" name="nextVisitDate">
+
+   <label for="site-num-employees">Number of Employees</label>
+<input type="number" id="site-num-employees" name="siteNumEmployees" placeholder="Enter number of employees">
+
+   <label for="site-num-photos">Number of Photographs</label>
+<input type="number" id="site-num-photos" name="siteNumPhotos" placeholder="Enter number of photographs">
+ 
+ 
+  </div>
+</div>
+
+<!-- Warehouse Question -->
+<div style="margin-top:30px; font-family: Arial, sans-serif;">
+  <p><strong>Do you have any warehouse? Please provide details:</strong></p>
+  <textarea name="warehouseDetails" rows="4" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px;" placeholder="Enter warehouse details here..."></textarea>
+</div>
+
+<!-- Findings Section -->
+<div style="margin-top:20px; font-family: Arial, sans-serif;">
+  <p><strong>Findings in detail:</strong></p>
+  <textarea name="findingsDetails" rows="6" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px;" placeholder="Write detailed findings..."></textarea>
+</div>
+
+
+<!-- Conclusion Section -->
+<div class="form-subheading" style="margin-top:40px; page-break-inside: avoid;">
+  <div class="subheading-title">Conclusion</div>
+  <div class="subheading-box">
+    <p>
+      This company is registering with us for VAT transactions.<br>
+      We collected the required documents for VAT on-boarding process.<br>
+      We recommend you to continue doing VAT transactions with this company.
+    </p>
+  </div>
+</div>
+
+<!-- Signatures Section -->
+<div class="form-subheading" style="margin-top:30px; page-break-inside: avoid;">
+  <div class="subheading-title" style="font-weight:700; font-size:18px; margin-bottom:15px;">Signatures</div>
+  <div class="subheading-box" style="display:flex; gap:40px; flex-wrap:wrap;">
+
+    <!-- Visited By -->
+    <div style="flex:1; min-width:300px;">
+      <h4 style="margin-bottom:8px;">Visited By</h4>
+      <label>Signature:</label><br>
+      <canvas id="siteReport-visited-canvas" width="300" height="120" 
+              style="border:1px solid #ccc; display:block; margin-bottom:10px; cursor:crosshair;"></canvas>
+      <button type="button" onclick="clearSiteReportCanvas('siteReport-visited-canvas')" 
+              style="padding:8px 14px; background-color:#0077cc; color:#fff; border:none; border-radius:5px; cursor:pointer; margin-bottom:10px;">
+        Clear Signature
+      </button>
+      <br>
+      <label>Name:</label>
+      <input type="text" id="siteReport-visited-name" name="siteReportVisitedName" placeholder="Enter name" 
+             style="width:90%; margin-top:5px; padding:5px; border:1px solid #ccc; border-radius:4px;">
+    </div>
+
+    <!-- Area Manager -->
+    <div style="flex:1; min-width:300px;">
+      <h4 style="margin-bottom:8px;">Area Manager</h4>
+      <label>Signature:</label><br>
+      <canvas id="siteReport-manager-canvas" width="300" height="120" 
+              style="border:1px solid #ccc; display:block; margin-bottom:10px; cursor:crosshair;"></canvas>
+      <button type="button" onclick="clearSiteReportCanvas('siteReport-manager-canvas')" 
+              style="padding:8px 14px; background-color:#0077cc; color:#fff; border:none; border-radius:5px; cursor:pointer; margin-bottom:10px;">
+        Clear Signature
+      </button>
+      <br>
+      <label>Name:</label>
+      <input type="text" id="siteReport-manager-name" name="siteReportManagerName" placeholder="Enter name" 
+             style="width:90%; margin-top:5px; padding:5px; border:1px solid #ccc; border-radius:4px;">
+    </div>
+
+  </div>
+</div>
+
+<!-- New Page: Documents Checklist -->
+<div style="page-break-before: always;"></div>
+
+<div class="form-container">
+  <h2>Documents Checklist</h2>
+  <p style="text-align: center;"><em>(For Orient Exchange Co.(L.L.C) Office Use Only)</em></p>
+
+
+  <!-- Subheading: Registration Documents -->
+  <div class="form-subheading">
+    <div class="subheading-title">Registration Documents</div>
+    <div class="subheading-box">
+      <div class="checkbox-row">
+        <input type="checkbox" id="trade-license" name="registrationDocs">
+        <label for="trade-license">Certified copy of the valid Trade/Professional License including Partners list/Shareholders register</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="parent-subsidiary" name="registrationDocs">
+        <label for="parent-subsidiary">Registration Documents of parent and subsidiary company (foreign and domestic) if applicable</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subheading: Owners/Partners/Directors/POA -->
+  <div class="form-subheading">
+    <div class="subheading-title">Owners/Partners/Directors/POA</div>
+    <div class="subheading-box">
+      <div class="checkbox-row">
+        <input type="checkbox" id="passport-owners" name="ownersDocs">
+        <label for="passport-owners">Passport with valid visa page</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="emiratesid-owners" name="ownersDocs">
+        <label for="emiratesid-owners">Emirates ID</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subheading: For Authorized Signatories -->
+  <div class="form-subheading">
+    <div class="subheading-title">For Authorized Signatories</div>
+    <div class="subheading-box">
+      <div class="checkbox-row">
+        <input type="checkbox" id="passport-signatories" name="signatoryDocs">
+        <label for="passport-signatories">Passport with valid visa page</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="emiratesid-signatories" name="signatoryDocs">
+        <label for="emiratesid-signatories">Emirates ID</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subheading: For Authorized Representatives -->
+  <div class="form-subheading">
+    <div class="subheading-title">For Authorized Representatives</div>
+    <div class="subheading-box">
+      <div class="checkbox-row">
+        <input type="checkbox" id="passport-reps" name="repDocs">
+        <label for="passport-reps">Passport with valid visa page</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="emiratesid-reps" name="repDocs">
+        <label for="emiratesid-reps">Emirates ID</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subheading: Other Documents -->
+  <div class="form-subheading">
+    <div class="subheading-title">Other Documents</div>
+    <div class="subheading-box">
+      <div class="checkbox-row">
+        <input type="checkbox" id="tenancy-contract" name="otherDocs">
+        <label for="tenancy-contract">Tenancy Contract</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="moa" name="otherDocs">
+        <label for="moa">Memorandum of Association</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="vat-cert" name="otherDocs">
+        <label for="vat-cert">VAT Registration Certificate</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="poa-doc" name="otherDocs">
+        <label for="poa-doc">Power of Attorney (POA)</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="cert-incorp" name="otherDocs">
+        <label for="cert-incorp">Certified copy of certificate of incorporation/articles of incorporation</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="board-resolution" name="otherDocs">
+        <label for="board-resolution">Board resolution & ownership structure as applicable</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Approval Table Section -->
+<div style="page-break-before: always; margin-top: 30px; font-family: Arial, sans-serif;">
+  <h2 style="text-align: center; margin-bottom: 30px; color: #0077cc; font-weight: 600;">Approval</h2>
+
+  <table style="width: 100%; border-collapse: separate; border-spacing: 15px;">
+    <tr>
+      <!-- Prepared By -->
+      <td style="width: 33%; vertical-align: top; border:1px solid #ddd; border-radius: 10px; padding: 20px; background-color:#fefefe; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+        <h4 style="text-align:center; margin-bottom: 20px; color:#0077cc;">Prepared By</h4>
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Name:</label>
+        <input type="text" id="prepared-name" placeholder="Enter Name" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Employee No:</label>
+        <input type="text" id="prepared-empno" placeholder="Enter Employee No" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Designation:</label>
+        <input type="text" id="prepared-designation" placeholder="Enter Designation" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Department:</label>
+        <input type="text" id="prepared-department" placeholder="Enter Department" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Date:</label>
+        <input type="date" id="prepared-date" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Signature:</label>
+        <canvas class="chelist-prepared" id="prepared-signature" width="250" height="100" style="border:1px solid #ccc; border-radius:5px; display:block; margin-bottom:8px; cursor:crosshair;"></canvas>
+        <button type="button" onclick="clearChelistCanvas('chelist-prepared')" style="background-color:#0077cc; color:#fff; border:none; padding:7px 14px; border-radius:5px; cursor:pointer;">Clear</button>
+      </td>
+
+      <!-- Reviewed By -->
+      <td style="width: 33%; vertical-align: top; border:1px solid #ddd; border-radius: 10px; padding: 20px; background-color:#fefefe; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+        <h4 style="text-align:center; margin-bottom: 20px; color:#0077cc;">Reviewed By</h4>
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Name:</label>
+        <input type="text" id="reviewed-name" placeholder="Enter Name" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Employee No:</label>
+        <input type="text" id="reviewed-empno" placeholder="Enter Employee No" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Designation:</label>
+        <input type="text" id="reviewed-designation" placeholder="Enter Designation" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Department:</label>
+        <input type="text" id="reviewed-department" placeholder="Enter Department" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Date:</label>
+        <input type="date" id="reviewed-date" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Signature:</label>
+        <canvas id="reviewed-signature" class="chelist-reviewed" width="250" height="100" style="border:1px solid #ccc; border-radius:5px; display:block; margin-bottom:8px; cursor:crosshair;"></canvas>
+        <button type="button" onclick="clearChelistCanvas('chelist-reviewed')" style="background-color:#0077cc; color:#fff; border:none; padding:7px 14px; border-radius:5px; cursor:pointer;">Clear</button>
+      </td>
+
+      <!-- Verified & Approved By -->
+      <td style="width: 33%; vertical-align: top; border:1px solid #ddd; border-radius: 10px; padding: 20px; background-color:#fefefe; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+        <h4 style="text-align:center; margin-bottom: 20px; color:#0077cc;">Verified & Approved By</h4>
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Name:</label>
+        <input type="text" id="verified-name" placeholder="Enter Name" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Employee No:</label>
+        <input type="text" id="verified-empno" placeholder="Enter Employee No" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Designation:</label>
+        <input type="text" id="verified-designation" placeholder="Enter Designation" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Department:</label>
+        <input type="text" id="verified-department" placeholder="Enter Department" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Date:</label>
+        <input type="date" id="verified-date" style="width:100%; padding:8px 10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+        <label style="font-weight:500; display:block; margin-bottom:5px;">Signature:</label>
+        <canvas id="verified-signature" class="chelist-verified" width="250" height="100" style="border:1px solid #ccc; border-radius:5px; display:block; margin-bottom:8px; cursor:crosshair;"></canvas>
+        <button type="button" onclick="clearChelistCanvas('chelist-verified')" style="background-color:#0077cc; color:#fff; border:none; padding:7px 14px; border-radius:5px; cursor:pointer;">Clear</button>
+      </td>
+    </tr>
+  </table>
+</div>
+
+
+
+<!-- Follow-Up Call Report Page -->
+<div style="page-break-before: always; font-family: Arial, sans-serif; margin: 30px;">
+  <h2 style="text-align: center; color: #0077cc; margin-bottom: 5px;">Follow-Up Call Report</h2>
+  <p style="text-align: center; font-style: italic; margin-bottom: 20px;">(For Office Use Only)</p>
+
+<table id="followup-table" style="width: 100%; border-collapse: collapse; table-layout: fixed; font-family: Arial, sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius:8px; overflow:hidden;">
+  <thead>
+    <tr style="background-color:#e6f2ff;">
+      <th style="border-bottom:1px solid #ccc; padding:10px 8px; text-align:left; font-size:15px;">Date</th>
+      <th style="border-bottom:1px solid #ccc; padding:10px 8px; text-align:left; font-size:15px;">Details on Customer Call</th>
+      <th style="border-bottom:1px solid #ccc; padding:10px 8px; text-align:left; font-size:15px;">Signature of Visiting Officer</th>
+    </tr>
+  </thead>
+    <tbody>
+      <tr id="followup-row-1" style="background-color:#fff; transition: background 0.3s;">
+        <td style="border-bottom:1px solid #ccc; padding:8px; vertical-align: top;">
+          <input type="date" id="followup-date-1" readonly
+                 style="width:100%; box-sizing:border-box; padding:8px; border:1px solid #ccc; border-radius:5px;">
+        </td>
+        <td style="border-bottom:1px solid #ccc; padding:8px; vertical-align: top;">
+          <textarea id="followup-details-1" rows="3" readonly
+                    style="width:100%; box-sizing:border-box; padding:8px; border:1px solid #ccc; border-radius:5px; resize: vertical; min-height:70px;"></textarea>
+        </td>
+        <td style="border-bottom:1px solid #ccc; text-align:center; vertical-align: top;">
+          <canvas id="sig-followup-1" width="250" height="80"
+                  style="border:1px solid #ccc; display:block; margin:0 auto; background-color:#fff;"></canvas>
+        </td>
+      </tr>
+    </tbody>
+
+</table>
+<button type="button" id="add-followup-row" 
+        style="display: none; background-color:#0077cc; color:#fff; border:none; padding:6px 16px; border-radius:5px; cursor:pointer; margin-top:10px;">Add New Row</button>
+
+  <div style="text-align:center; margin-top:15px;">
+    <button type="button" onclick="addFollowUpRow()" 
+            style="background-color:#0077cc; color:#fff; border:none; padding:6px 16px; border-radius:5px; cursor:pointer;">Add New Row</button>
+  </div>
+</div>
+
+
+
+<div id="risk-score-section" style="margin:40px auto; max-width:600px; padding:25px; border:2px solid #0077cc; border-radius:12px; background-color:#f9f9f9; text-align:center; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+  <!-- Section Heading -->
+  <h2 style="margin-bottom:5px; font-family:Arial, sans-serif; color:#0077cc; font-size:24px;">Risk Score</h2>
+  <small style="display:block; margin-bottom:25px; color:#555; font-family:Arial, sans-serif; font-size:13px;">(For Orient Exchange Co.(L.L.C) Office Use)</small>
+  
+  <!-- Risk Checkboxes -->
+  <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+    <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; background:#e6f0fa; padding:8px 15px; border-radius:8px; transition:0.3s;">
+      <input type="checkbox" name="risk_score" value="Low" style="cursor:pointer;"> Low
+    </label>
+    <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; background:#fff3e6; padding:8px 15px; border-radius:8px; transition:0.3s;">
+      <input type="checkbox" name="risk_score" value="Medium" style="cursor:pointer;"> Medium
+    </label>
+    <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; background:#fff0f0; padding:8px 15px; border-radius:8px; transition:0.3s;">
+      <input type="checkbox" name="risk_score" value="Medium-High" style="cursor:pointer;"> Medium-High
+    </label>
+    <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; background:#ffe6e6; padding:8px 15px; border-radius:8px; transition:0.3s;">
+      <input type="checkbox" name="risk_score" value="High" style="cursor:pointer;"> High
+    </label>
+  </div>
+</div>
+
+
+
+<div id="final-approval-section" style="margin:40px auto; max-width:850px; padding:30px; border:2px solid #0077cc; border-radius:12px; background-color:#f9f9f9; text-align:center; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+  <!-- Section Heading -->
+  <h2 style="margin-bottom:25px; font-family:Arial, sans-serif; color:#0077cc;">Final Approval</h2>
+  
+  <!-- Approval Table -->
+  <table id="final-approval-table" style="width:100%; border-collapse:collapse; text-align:center;">
+    <thead>
+      <tr>
+        <th style="border:1px solid #ccc; padding:12px; background:#e6f0fa;">Chief Compliance Officer</th>
+        <th style="border:1px solid #ccc; padding:12px; background:#fff3e6;">Manager in Charge</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <!-- CCO Checkboxes & Inputs -->
+        <td style="border:1px solid #ccc; padding:20px; vertical-align:top;">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" name="finalApproval_cco" value="approved" class="finalApproval_cco_checkbox">
+              Onboarding Approved
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" name="finalApproval_cco" value="rejected" class="finalApproval_cco_checkbox">
+              Onboarding Rejected
+            </label>
+
+            <input type="text" placeholder="Name" class="finalApproval_cco_name" style="width:90%; padding:8px; border-radius:5px; border:1px solid #ccc;">
+            <input type="date" class="finalApproval_cco_date" style="width:90%; padding:8px; border-radius:5px; border:1px solid #ccc;">
+
+            <canvas id="finalApproval_cco_canvas" width="250" height="80" style="border:1px solid #ccc; border-radius:6px; cursor:crosshair;"></canvas>
+            <button type="button" onclick="finalApproval_clearCanvas('finalApproval_cco_canvas')" style="margin-top:8px; padding:6px 12px; border:none; background:#0077cc; color:#fff; border-radius:4px; cursor:pointer;">Clear Signature</button>
+          </div>
+        </td>
+
+        <!-- MIC Checkboxes & Inputs -->
+        <td style="border:1px solid #ccc; padding:20px; vertical-align:top;">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" name="finalApproval_mic" value="approved" class="finalApproval_mic_checkbox">
+              Onboarding Approved
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" name="finalApproval_mic" value="rejected" class="finalApproval_mic_checkbox">
+              Onboarding Rejected
+            </label>
+
+            <input type="text" placeholder="Name" class="finalApproval_mic_name" style="width:90%; padding:8px; border-radius:5px; border:1px solid #ccc;">
+            <input type="date" class="finalApproval_mic_date" style="width:90%; padding:8px; border-radius:5px; border:1px solid #ccc;">
+
+            <canvas id="finalApproval_mic_canvas" width="250" height="80" style="border:1px solid #ccc; border-radius:6px; cursor:crosshair;"></canvas>
+            <button type="button" onclick="finalApproval_clearCanvas('finalApproval_mic_canvas')" style="margin-top:8px; padding:6px 12px; border:none; background:#0077cc; color:#fff; border-radius:4px; cursor:pointer;">Clear Signature</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<button type="button" class="submit-btn" onclick="submitResponses()">Submit</button>
+
+<!-- <button onclick="submitResponses()">Submit</button> -->
+
+
+</div>
+
+<script src="script.js"></script>
+
+
+<script>
+  // Function to initialize a signature pad on a canvas
+  function initSignaturePad(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+
+    // Set line style
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#000';
+
+    // Mouse events
+    canvas.addEventListener('mousedown', (e) => {
+      drawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (!drawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    });
+
+    canvas.addEventListener('mouseup', () => {
+      drawing = false;
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      drawing = false;
+    });
+
+    // Touch events for mobile
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      drawing = true;
+      const touch = e.touches[0];
+      const rect = canvas.getBoundingClientRect();
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!drawing) return;
+      const touch = e.touches[0];
+      const rect = canvas.getBoundingClientRect();
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+    });
+
+    canvas.addEventListener('touchend', () => {
+      drawing = false;
+    });
+  }
+
+  // Function to clear a canvas
+  function finalApproval_clearCanvas(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // Initialize both canvases
+  window.addEventListener('DOMContentLoaded', () => {
+    initSignaturePad('finalApproval_cco_canvas');
+    initSignaturePad('finalApproval_mic_canvas');
+  });
+</script>
+
+
+</body>
+</html>

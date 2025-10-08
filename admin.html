@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&display=swap" rel="stylesheet">
+<title>ORIENT EXCHANGE CO. LLC - Digital KYC Dashboard</title>
+<style>
+body {
+    font-family: 'Saira', sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+    color: #333;
+    transition: background 0.3s, color 0.3s;
+}
+body.dark-mode {
+    background: #1f1f2e;
+    color: #fff;
+}
+
+header {
+    background: linear-gradient(135deg, #134f83, #42a5f5);
+    color: #fff;
+    padding: 20px 40px;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+main {
+    padding: 40px;
+}
+
+.admin-panel {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.folder {
+    width: 120px;
+    text-align: center;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #ffffff, #e0e5ec);
+    box-shadow: 6px 6px 15px #c5c9d1, -6px -6px 15px #ffffff;
+    transition: all 0.3s ease;
+}
+body.dark-mode .folder {
+    background: linear-gradient(145deg, #2b2b3d, #1f1f2e);
+    box-shadow: 4px 4px 10px #171725, -4px -4px 10px #31314a;
+}
+.folder img {
+    width: 70px;
+    height: 70px;
+}
+.folder p {
+    margin: 10px 0 0;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+body.dark-mode .folder p {
+    color: #fff;
+}
+.folder:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.85);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: #1f1f2e;
+    color: #fff;
+    margin: 3% auto;
+    padding: 30px;
+    width: 90%;
+    height: 90%;
+    max-width: 1200px; /* prevent too wide */
+    border-radius: 20px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.4s ease;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 15px; right: 25px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #ff6b81;
+    transition: color 0.2s ease;
+}
+.close:hover {
+    color: #fff;
+}
+
+/* Two-column layout inside modal */
+.folders-columns {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.folders-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.folders-column h3 {
+    margin-bottom: 15px;
+    font-size: 16px;
+    text-align: center;
+    color: #00f0ff;
+}
+
+/* Modal folders grid with proper horizontal spacing */
+.folders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 30px;
+    justify-items: center;
+    padding: 20px;
+}
+
+/* Company folder smaller & cleaner */
+.company-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: center;
+  padding: 10px;
+  width: 90px;
+  height: 90px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease, opacity 0.3s ease;
+  opacity: 0;
+  animation: fadeIn 0.4s forwards;
+}
+.company-folder img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+}
+.company-folder p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e3e7ff;
+  word-break: break-word;
+  text-align: center;
+}
+.company-folder:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Settings modal options */
+.settings-option {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.settings-option label {
+    font-weight: 500;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --hue: 220deg;
+  --width: 15rem;
+  --accent-hue: 22deg;
+  --duration: 0.6s;
+  --easing: cubic-bezier(1, 0, 1, 1);
+}
+
+.togglesw {
+  display: none;
+}
+
+.switch {
+  --shadow-offset: calc(var(--width) / 20);
+  position: relative;
+  zoom: 0.3;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  width: var(--width);
+  height: calc(var(--width) / 2.5);
+  border-radius: var(--width);
+  box-shadow: inset 10px 10px 10px hsl(var(--hue) 20% 80%),
+    inset -10px -10px 10px hsl(var(--hue) 20% 93%);
+}
+
+.indicator {
+  content: '';
+  position: absolute;
+  width: 40%;
+  height: 60%;
+  transition: all var(--duration) var(--easing);
+  box-shadow: inset 0 0 2px hsl(var(--hue) 20% 15% / 60%),
+    inset 0 0 3px 2px hsl(var(--hue) 20% 15% / 60%),
+    inset 0 0 5px 2px hsl(var(--hue) 20% 45% / 60%);
+}
+
+.indicator.left {
+  --hue: var(--accent-hue);
+  overflow: hidden;
+  left: 10%;
+  border-radius: 100px 0 0 100px;
+  background: linear-gradient(180deg, hsl(calc(var(--accent-hue) + 20deg) 95% 80%) 10%, hsl(calc(var(--accent-hue) + 20deg) 100% 60%) 30%, hsl(var(--accent-hue) 90% 50%) 60%, hsl(var(--accent-hue) 90% 60%) 75%, hsl(var(--accent-hue) 90% 50%));
+}
+
+.indicator.left::after {
+  content: '';
+  position: absolute;
+  opacity: 0.6;
+  width: 100%;
+  height: 100%;
+}
+
+.indicator.right {
+  right: 10%;
+  border-radius: 0 100px 100px 0;
+  background-image: linear-gradient(180deg, hsl(var(--hue) 20% 95%), hsl(var(--hue) 20% 65%) 60%, hsl(var(--hue) 20% 70%) 70%, hsl(var(--hue) 20% 65%));
+}
+
+.button {
+  position: absolute;
+  z-index: 1;
+  width: 55%;
+  height: 80%;
+  left: 5%;
+  border-radius: 100px;
+  background-image: linear-gradient(160deg, hsl(var(--hue) 20% 95%) 40%, hsl(var(--hue) 20% 65%) 70%);
+  transition: all var(--duration) var(--easing);
+  box-shadow: 2px 2px 3px hsl(var(--hue) 18% 50% / 80%),
+    2px 2px 6px hsl(var(--hue) 18% 50% / 40%),
+    10px 20px 10px hsl(var(--hue) 18% 50% / 40%),
+    20px 30px 30px hsl(var(--hue) 18% 50% / 60%);
+}
+
+.button::before, 
+.button::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  width: 41%;
+  height: 80%;
+  border-radius: 100%;
+}
+
+.button::before {
+  left: 5%;
+  box-shadow: inset 1px 1px 2px hsl(var(--hue) 20% 85%);
+  background-image: linear-gradient(-50deg, hsl(var(--hue) 20% 95%) 20%, hsl(var(--hue) 20% 85%) 80%);
+}
+
+.button::after {
+  right: 5%;
+  box-shadow: inset 1px 1px 3px hsl(var(--hue) 20% 70%);
+  background-image: linear-gradient(-50deg, hsl(var(--hue) 20% 95%) 20%, hsl(var(--hue) 20% 75%) 80%);
+}
+
+.togglesw:checked ~ .button {
+  left: 40%;
+}
+
+.togglesw:not(:checked) ~ .indicator.left,
+.togglesw:checked ~ .indicator.right {
+  box-shadow: inset 0 0 5px hsl(var(--hue) 20% 15% / 100%),
+    inset 20px 20px 10px hsl(var(--hue) 20% 15% / 100%),
+    inset 20px 20px 15px hsl(var(--hue) 20% 45% / 100%);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color:#134f83 #f0f0f0;
+}
+*::-webkit-scrollbar {
+    width: 12px;
+}
+*::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+*::-webkit-scrollbar-thumb {
+    background-color: #134f83;
+    border-radius: 6px;
+    border: 3px solid #f0f0f0;
+}
+
+</style>
+
+</head>
+<body>
+<div id="toast-confirm" style="
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  color: #000;
+  padding: 20px 25px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  display: none;
+  z-index: 9999;
+  font-family: sans-serif;
+  min-width: 300px;
+">
+  <div id="toast-confirm-msg" style="margin-bottom:15px; font-size:16px; font-weight:500;"></div>
+  <div style="text-align:right;">
+    <button id="toast-yes" style="margin-right:10px; padding:6px 14px; border:none; border-radius:4px; background:#28a745; color:#fff; cursor:pointer;">Yes</button>
+    <button id="toast-no" style="padding:6px 14px; border:none; border-radius:4px; background:#dc3545; color:#fff; cursor:pointer;">No</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header style="
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #134f83, #42a5f5); /* gradient blue */
+    color: #fff;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-bottom: 3px solid #FFD700; /* yellow accent line */
+">
+    <!-- Left side: page title -->
+    <!-- <div style="font-size: 26px; letter-spacing: 4px;">DASHBOARD</div> -->
+
+    <!-- Right side: company logo + name -->
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <img src="OEC Logo .jpg" alt="Company Logo" style="height: 90px; width: auto; object-fit: contain; border: 2px solid #FFD700; border-radius: 8px;">
+        <div style="display: flex; flex-direction: column; line-height: 1.1;">
+            <span style="font-size: 22px; color: #FFD700; font-weight: 800;">ORIENT EXCHANGE CO. (LLC)</span>
+            <span style="font-size: 16px; color: #fff; font-weight: 500;font-style: italic;">(Digital KYC App-DashBoard)</span>
+        </div>
+    </div>
+</header>
+
+<main>
+  <div class="admin-panel">
+
+
+  <div class="folder" id="Booklet-form">
+    <img src="assets/forms.png" alt="Forms">
+    <p>Booklet Sample</p>
+  </div>
+
+    <div class="folder" id="folder-bic">
+      <img src="assets/pfizer.png" alt="BIC Folder">
+      <p>Branch (I/C)</p>
+    </div>
+
+    <div class="folder" id="folder-area-manager">
+      <img src="assets/accusoft.png" alt="Area Manager Folder">
+      <p>Area Manager</p>
+    </div>
+
+    <div class="folder" id="folder-cco">
+      <img src="assets/cube-3d.png" alt="CCO Folder">
+      <p>Compliance</p>
+    </div>
+
+    <div class="folder" id="folder-mic">
+      <img src="assets/shape.png" alt="MIC Folder">
+      <p>Manager (I/C)</p>
+    </div>
+
+    <div class="folder" id="folder-reports">
+      <img src="assets/document.png" alt="Reports Folder">
+      <p>Consolidated Reports</p>
+    </div>
+
+        <!-- Add Questions folder in admin-panel -->
+    <div class="folder" id="folder-questions">
+      <img src="assets/question-mark.png" alt="Questions Folder">
+      <p> AML/CFT (Q)</p>
+    </div>
+
+    <div class="folder" id="folder-settings">
+      <img src="assets/gear.png" alt="Settings Folder">
+      <p>Settings</p>
+    </div>
+
+       <!-- <div class="folder" id="folder">
+      <img src="/FRONTEND//admin//assets/pepsi.png" alt="Settings Folder">
+      <p>Loading</p>
+    </div> -->
+
+  </div>
+</main>
+
+<!-- Modals with two columns -->
+<div id="modal-cco" class="modal">
+  <div class="modal-content">
+    <span class="close" data-target="modal-cco">&times;</span>
+    <h2>CHIEF COMPLIANCE OFFICER</h2>
+    <div class="folders-columns">
+      <div class="folders-column">
+        <h3>PENDING</h3>
+        <div id="cco-folders-pending" class="folders-grid"></div>
+      </div>
+      <div class="folders-column">
+        <h3>APPROVED</h3>
+        <div id="cco-folders-approved" class="folders-grid"></div>
+      </div>
+    </div>
+      <footer style="text-align: center; color: #828285;letter-spacing: 3px;">ORIENT EXCHANGE DIGITAL KYC VERSION.1.0</footer>
+  </div>
+</div>
+
+<div id="modal-area-manager" class="modal">
+  <div class="modal-content">
+    <span class="close" data-target="modal-area-manager">&times;</span>
+    <h2>AREA MANAGER</h2>
+    <div class="folders-columns">
+      <div class="folders-column">
+        <h3>PENDING</h3>
+        <div id="area-manager-folders-pending" class="folders-grid"></div>
+      </div>
+      <div class="folders-column">
+        <h3>APPROVED</h3>
+        <div id="area-manager-folders-approved" class="folders-grid"></div>
+      </div>
+    </div>
+     <footer style="text-align: center; color: #828285;letter-spacing: 3px;">ORIENT EXCHANGE DIGITAL KYC VERSION.1.0</footer>
+  </div>
+</div>
+
+<div id="modal-bic" class="modal">
+  <div class="modal-content">
+    <span class="close" data-target="modal-bic">&times;</span>
+    <h2>BRANCH IN-CHARGE</h2>
+    <div class="folders-columns">
+      <div class="folders-column">
+        <h3>PENDING</h3>
+        <div id="bic-folders-pending" class="folders-grid"></div>
+      </div>
+      <div class="folders-column">
+        <h3>APPROVED</h3>
+        <div id="bic-folders-approved" class="folders-grid"></div>
+      </div>
+    </div>
+      <footer style="text-align: center; color:  #828285;letter-spacing: 3px;">ORIENT EXCHANGE DIGITAL KYC VERSION.1.0</footer>
+  </div>
+</div>
+
+<div id="modal-mic" class="modal">
+  <div class="modal-content">
+    <span class="close" data-target="modal-mic">&times;</span>
+    <h2>MANAGER IN-CHARGE</h2>
+    <div class="folders-columns">
+      <div class="folders-column">
+        <h3>PENDING</h3>
+        <div id="mic-folders-pending" class="folders-grid"></div>
+      </div>
+      <div class="folders-column">
+        <h3>APPROVED</h3>
+        <div id="mic-folders-approved" class="folders-grid"></div>
+      </div>
+    </div>
+      <footer style="text-align: center; color:  #828285;letter-spacing: 3px;">ORIENT EXCHANGE DIGITAL KYC VERSION.1.0</footer>
+  </div>
+</div>
+
+<div id="modal-reports" class="modal">
+  <div class="modal-content">
+    <span class="close" data-target="modal-reports">&times;</span>
+    <h2>Consolidated Reports</h2>
+    <p style="margin-bottom: 40px;"></p> <!-- added gap -->
+    
+    <footer style="text-align: center; color: #828285; letter-spacing: 3px; margin-top: 20px;">
+      ORIENT EXCHANGE DIGITAL KYC VERSION.1.0
+    </footer>
+  </div>
+</div>
+
+
+<div id="modal-settings" class="modal">
+  <div class="modal-content">
+    <span class="close" data-target="modal-settings">&times;</span>
+    <h2>Settings</h2>
+
+    <!-- Container for horizontal radio buttons -->
+    <div class="settings-options" style="display: flex; gap: 20px; align-items: center;">
+      <div class="settings-option" style="display: flex; align-items: center; gap: 5px;">
+        <input type="radio" id="light-mode" name="theme" value="light">
+        <label for="light-mode">Light Mode</label>
+      </div>
+
+      <div class="settings-option" style="display: flex; align-items: center; gap: 5px;">
+        <input type="radio" id="dark-mode" name="theme" value="dark">
+        <label for="dark-mode">Dark Mode</label>
+      </div>
+    </div>
+
+    <div class="container">
+<label class="switch">
+  <input class="togglesw" type="checkbox" checked="">
+  <div class="indicator left"></div>
+  <div class="indicator right"></div>
+  <div class="button"></div>
+</label>
+</div>
+
+    <footer style="text-align: center; color: #828285; letter-spacing: 3px; margin-top: 20px;">
+      ORIENT EXCHANGE DIGITAL KYC VERSION.1.0
+    </footer>
+  </div>
+</div>
+
+
+
+
+<!-- Questions Modal -->
+<div id="modal-questions" class="modal">
+  <div class="modal-content">
+    <span class="close" data-target="modal-questions">&times;</span>
+    <h2>AML/CFT Questions</h2>
+
+    <!-- Industry filter -->
+    <div style="margin-bottom:20px;">
+      <label for="industry-select" style="font-weight:600; margin-right:10px;">Select Industry:</label>
+      <select id="industry-select" class="styled-select">
+        <option value="">All Industries</option>
+      </select>
+    </div>
+
+    <!-- Existing questions -->
+    <ul id="questions-list" style="margin-bottom:20px; list-style:none; padding:0;"></ul>
+
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <!-- Add new question -->
+    <div style="margin-top:20px; border-top:1px solid #ccc; padding-top:15px;">
+      <h3 style="margin-bottom:10px;">Add New Question</h3>
+
+      <label for="new-industry-select" style="font-weight:600; margin-right:10px;">Affected Industry:</label>
+      <select id="new-industry-select" class="styled-select">
+        <option value="">-- Select Industry --</option>
+      </select>
+
+      <button id="add-question-btn" 
+        style="padding:8px 15px; border:none; border-radius:6px; background:#00f0ff; color:#000; font-weight:600; cursor:pointer;">
+        Add Question
+      </button> 
+
+      <br><br>
+      <input type="text" id="new-question" placeholder="Enter new question" 
+        style="width:70%; padding:8px; border-radius:6px; border:1px solid #ccc; margin-bottom:10px; font-family: 'Saira', sans-serif;">
+        
+    </div>
+    <br>
+         <footer style="text-align: center; color:  #828285;letter-spacing: 3px;">ORIENT EXCHANGE DIGITAL KYC VERSION.1.0</footer>
+  </div>
+</div>
+<!-- Add this somewhere in your HTML body -->
+<div id="toast" style="
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  display: none;
+  z-index: 9999;
+  font-family: sans-serif;
+"></div>
+
+<style>
+  .styled-select {
+    appearance: none;          /* Remove default arrow */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    background: #fff url("/admin/arrow-down-sign-to-navigate.png") no-repeat right 10px center;
+    background-size: 16px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    outline: none;
+    min-width: 220px;
+  }
+
+  .styled-select:hover {
+    border-color: #00c0c7;
+    box-shadow: 0 0 5px rgba(0, 240, 255, 0.3);
+  }
+
+  .styled-select:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 6px rgba(0, 240, 255, 0.5);
+  }
+
+  .styled-select option {
+    padding: 10px;
+  }
+</style>
+
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #134f83, #42a5f5); /* match header gradient */
+    color: #FFD700; /* yellow text */
+    text-align: center;
+    letter-spacing: 3px;
+    padding: 12px 0;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    font-size: 14px;
+    font-weight: bolder;
+">
+    ORIENT EXCHANGE CO.(LLC) - DIGITAL KYC VERSION 1.0
+</footer>
+
+<script>
+
+  
+function showToast(message, duration = 3000) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.style.display = 'block';
+  toast.style.opacity = '1';
+
+  setTimeout(() => {
+    toast.style.transition = 'opacity 0.5s';
+    toast.style.opacity = '0';
+    setTimeout(() => {
+      toast.style.display = 'none';
+      toast.style.transition = '';
+    }, 500);
+  }, duration);
+}
+
+  async function loadIndustries() {
+  const res = await fetch('http://localhost:3000/api/getAMLIndustries');
+  const industries = await res.json();
+
+  const filterSelect = document.getElementById('industry-select');
+  const addSelect = document.getElementById('new-industry-select');
+
+  // clear existing
+  filterSelect.innerHTML = '<option value="">All Industries</option>';
+  addSelect.innerHTML = '<option value="">-- Select Industry --</option>';
+
+  industries.forEach(industry => {
+    const opt1 = document.createElement('option');
+    opt1.value = industry;
+    opt1.textContent = industry;
+    filterSelect.appendChild(opt1);
+
+    const opt2 = document.createElement('option');
+    opt2.value = industry;
+    opt2.textContent = industry;
+    addSelect.appendChild(opt2);
+  });
+}
+
+async function loadQuestions(industry = '') {
+  const res = await fetch('http://localhost:3000/api/getAMLQuestions');
+  const questions = await res.json();
+  const list = document.getElementById('questions-list');
+  list.innerHTML = '';
+
+  questions
+    .filter(q => !industry || q.industry === industry)
+    .forEach(q => {
+      const li = document.createElement('li');
+      li.style.marginBottom = "10px";
+      li.style.display = "flex";
+      li.style.alignItems = "center";
+      li.style.gap = "10px";
+
+      // Editable input
+      const input = document.createElement('input');
+      input.type = "text";
+      input.value = q.text + " (" + q.industry + ")";
+      input.style.flex = "1";
+      input.style.padding = "6px";
+      input.style.border = "1px solid #ccc";
+      input.style.borderRadius = "4px";
+
+      // Auto-save on blur
+      input.addEventListener('blur', async () => {
+        const newText = input.value.trim();
+        if (!newText) return;
+
+        const res = await fetch(`http://localhost:3000/api/updateAMLQuestion/${q.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question_text: newText })
+        });
+        const result = await res.json();
+        if (!result.success) {
+          showToast("Failed to update question: " + (result.error || "Unknown error"));
+        }
+      });
+
+      // Delete button
+      const delBtn = document.createElement('button');
+      delBtn.textContent = "Delete";
+      delBtn.style.padding = "6px 10px";
+      delBtn.style.border = "none";
+      delBtn.style.borderRadius = "4px";
+      delBtn.style.background = "#ff4d4d";
+      delBtn.style.color = "#fff";
+      delBtn.style.cursor = "pointer";
+
+   delBtn.addEventListener('click', async () => {
+  const confirmed = await showConfirm("Are you sure you want to delete this question?");
+  if (!confirmed) return;
+
+  const res = await fetch(`http://localhost:3000/api/deleteAMLQuestion/${q.id}`, {
+    method: 'DELETE'
+  });
+  const result = await res.json();
+  if (result.success) {
+    li.remove(); // remove from UI
+    showToast("Question deleted successfully!");
+  } else {
+    showToast("Failed to delete: " + (result.error || "Unknown error"));
+  }
+});
+
+      li.appendChild(input);
+      li.appendChild(delBtn);
+      list.appendChild(li);
+    });
+}
+
+
+function showConfirm(message) {
+  return new Promise((resolve) => {
+    const toast = document.getElementById('toast-confirm');
+    const msg = document.getElementById('toast-confirm-msg');
+    const yesBtn = document.getElementById('toast-yes');
+    const noBtn = document.getElementById('toast-no');
+
+    msg.textContent = message;
+    toast.style.display = 'block';
+
+    function cleanUp() {
+      toast.style.display = 'none';
+      yesBtn.removeEventListener('click', onYes);
+      noBtn.removeEventListener('click', onNo);
+    }
+
+    function onYes() {
+      cleanUp();
+      resolve(true);
+    }
+
+    function onNo() {
+      cleanUp();
+      resolve(false);
+    }
+
+    yesBtn.addEventListener('click', onYes);
+    noBtn.addEventListener('click', onNo);
+  });
+}
+
+async function addNewQuestion() {
+  const textInput = document.getElementById('new-question');
+  const industrySelect = document.getElementById('new-industry-select');
+
+  const question_text = textInput.value.trim();
+  const affected_industry = industrySelect.value;
+
+  if (!question_text || !affected_industry) {
+    showToast("Please enter a question and select an industry.");
+    return;
+  }
+
+  const res = await fetch('http://localhost:3000/api/addAMLQuestion', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question_text, affected_industry })
+  });
+
+  const result = await res.json();
+
+  if (result.success) {
+    showToast("Question added successfully!");
+    textInput.value = "";
+    industrySelect.value = "";
+    loadQuestions(); // refresh list
+  } else {
+    showToast("Error adding question: " + (result.error || "Unknown error"));
+  }
+}
+
+document.getElementById('industry-select').addEventListener('change', (e) => {
+  loadQuestions(e.target.value);
+});
+
+document.getElementById('add-question-btn').addEventListener('click', addNewQuestion);
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadIndustries();
+  loadQuestions();
+});
+
+
+const folders = [
+  {id: 'folder-cco', modal: 'modal-cco', api: '/api/corporate-customers', key: 'company_name', storage: 'selected_response_id', redirect: 'CCO/index.html'},
+  {id: 'folder-reports', modal: 'modal-reports', api: '/api/reports', key: 'title', storage: null, redirect: null},
+  {id: 'folder-area-manager', modal: 'modal-area-manager', api: '/api/corporate-customers', key: 'company_name', storage: 'selected_response_id', redirect: 'AREAMANAGER/index.html'},
+  {id: 'folder-bic', modal: 'modal-bic', api: '/api/corporate-customers', key: 'company_name', storage: 'selected_response_id', redirect: 'BIC/index.html'},
+  {id: 'folder-mic', modal: 'modal-mic', api: '/api/corporate-customers', key: 'company_name', storage: 'selected_response_id', redirect: 'MIC/index.html'},
+  {id: 'folder-settings', modal: 'modal-settings', api: null, key: null, storage: null, redirect: null},
+  {id: 'folder-questions', modal: 'modal-questions', api: null, key: null, storage: null, redirect: null}
+];
+
+const folderIcons = {
+  'folder-cco': 'assets/folder.png',
+  'folder-area-manager': 'assets/folder.png',
+  'folder-bic': 'assets/folder.png',
+  'folder-mic': 'assets/folder.png',
+  'folder-reports': 'assets/wps.png',
+  'folder-settings': 'assets/wps.png',
+  'folder-questions': 'assets/wps.png'
+};
+
+// Map folder IDs to pending container IDs
+const pendingContainerIds = {
+  'folder-cco': 'cco-folders-pending',
+  'folder-area-manager': 'area-manager-folders-pending',
+  'folder-bic': 'bic-folders-pending',
+  'folder-mic': 'mic-folders-pending'
+};
+
+// Map folder IDs to approved container IDs
+const approvedContainerIds = {
+  'folder-cco': 'cco-folders-approved',
+  'folder-area-manager': 'area-manager-folders-approved',
+  'folder-bic': 'bic-folders-approved',
+  'folder-mic': 'mic-folders-approved'
+};
+
+// Folder click logic
+folders.forEach(f => {
+  const element = document.getElementById(f.id);
+
+  element.addEventListener('click', async () => {
+    const modal = document.getElementById(f.modal);
+    modal.style.display = 'block';
+
+    if (!f.api) return; // Skip folders without API
+
+    try {
+      const res = await fetch(`http://localhost:3000${f.api}`);
+      const customers = await res.json();
+
+      const containerPending = modal.querySelector(`#${pendingContainerIds[f.id]}`);
+      const containerApproved = modal.querySelector(`#${approvedContainerIds[f.id]}`);
+
+      if (containerPending) containerPending.innerHTML = '';
+      if (containerApproved) containerApproved.innerHTML = '';
+
+      // Utility function to add a search box
+      function createSearch(container, labelText, searchClass) {
+        let wrapper = modal.querySelector(`.${searchClass}-wrapper`);
+        if (!wrapper) {
+          wrapper = document.createElement('div');
+          wrapper.className = `${searchClass}-wrapper`;
+          wrapper.style.cssText = `
+            margin: 10px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+          `;
+
+          const label = document.createElement('label');
+          label.innerHTML = labelText;
+          label.style.cssText = `
+            font-weight: bold;
+            font-size: 14px;
+            color: ;
+          `;
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.placeholder = 'Type company name...';
+          input.className = searchClass;
+          input.style.cssText = `
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.2s;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+          `;
+          input.addEventListener('focus', () => {
+            input.style.borderColor = '#007BFF';
+            input.style.boxShadow = '0 0 5px rgba(0,123,255,0.3)';
+          });
+          input.addEventListener('blur', () => {
+            input.style.borderColor = '#ccc';
+            input.style.boxShadow = 'inset 0 1px 3px rgba(0,0,0,0.1)';
+          });
+
+          wrapper.appendChild(label);
+          wrapper.appendChild(input);
+
+          container.parentNode.insertBefore(wrapper, container);
+
+          return input;
+        }
+        return modal.querySelector(`.${searchClass}`);
+      }
+
+      // Create search boxes
+      const approvedSearchBox = createSearch(containerApproved, '🔎 Search Approved Companies', 'approved-search');
+      const pendingSearchBox = createSearch(containerPending, '🔎 Search Pending Companies', 'pending-search');
+
+      // Store items separately
+      const approvedItems = [];
+      const pendingItems = [];
+
+      for (const customer of customers) {
+        const div = document.createElement('div');
+        div.className = 'company-folder';
+        const iconUrl = folderIcons[f.id] || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
+        div.innerHTML = `<img src="${iconUrl}" alt="Icon"><p>${customer[f.key]}</p>`;
+
+        div.addEventListener('click', () => {
+          if (f.storage) localStorage.setItem(f.storage, customer.id || customer.response_id);
+          if (f.redirect) window.location.href = f.redirect;
+        });
+
+        try {
+          // ---------- Folder-specific logic ----------
+          if (f.id === 'folder-bic') {
+            const approvalRes = await fetch(`http://localhost:3000/api/document-checklist/${customer.response_id}`);
+            const approvalData = await approvalRes.json();
+            const hasPrepared = approvalData.some(r => r.name && r.name.trim() !== '');
+            if (hasPrepared) {
+              containerApproved.appendChild(div);
+              approvedItems.push({ element: div, name: customer[f.key].toLowerCase() });
+            } else {
+              containerPending.appendChild(div);
+              pendingItems.push({ element: div, name: customer[f.key].toLowerCase() });
+            }
+
+          } else if (f.id === 'folder-area-manager') {
+            const reviewedRes = await fetch(`http://localhost:3000/api/document-checklist-reviewed/${customer.response_id}`);
+            const reviewedData = await reviewedRes.json();
+            const hasReviewed = reviewedData.some(r => r.name && r.name.trim() !== '');
+            if (hasReviewed) {
+              containerApproved.appendChild(div);
+              approvedItems.push({ element: div, name: customer[f.key].toLowerCase() });
+            } else {
+              const preparedRes = await fetch(`http://localhost:3000/api/document-checklist/${customer.response_id}`);
+              const preparedData = await preparedRes.json();
+              const hasPrepared = preparedData.some(r => r.name && r.name.trim() !== '');
+              if (hasPrepared) {
+                containerPending.appendChild(div);
+                pendingItems.push({ element: div, name: customer[f.key].toLowerCase() });
+              }
+            }
+
+          } else if (f.id === 'folder-cco') {
+            const reviewedRes = await fetch(`http://localhost:3000/api/document-checklist-reviewed/${customer.response_id}`);
+            const reviewedData = await reviewedRes.json();
+            const hasReviewed = reviewedData.some(r => r.name && r.name.trim() !== '');
+            if (!hasReviewed) continue;
+
+            const verifiedRes = await fetch(`http://localhost:3000/api/document-checklist-verified/${customer.response_id}`);
+            const verifiedData = await verifiedRes.json();
+            const hasVerified = verifiedData.some(r => r.name && r.name.trim() !== '');
+            if (hasVerified) {
+              containerApproved.appendChild(div);
+              approvedItems.push({ element: div, name: customer[f.key].toLowerCase() });
+            } else {
+              containerPending.appendChild(div);
+              pendingItems.push({ element: div, name: customer[f.key].toLowerCase() });
+            }
+
+          } else if (f.id === 'folder-mic') {
+            const verifiedRes = await fetch(`http://localhost:3000/api/document-checklist-verified/${customer.response_id}`);
+            const verifiedData = await verifiedRes.json();
+            const hasVerifiedName = verifiedData.some(r => r.name && r.name.trim() !== '');
+
+            const managerRes = await fetch(`http://localhost:3000/api/final-approval-manager/${customer.response_id}`);
+            const managerData = await managerRes.json();
+            const hasManagerName = managerData.some(r => r.name && r.name.trim() !== '');
+
+            if (hasManagerName) {
+              containerApproved.appendChild(div);
+              approvedItems.push({ element: div, name: customer[f.key].toLowerCase() });
+            } else if (hasVerifiedName) {
+              containerPending.appendChild(div);
+              pendingItems.push({ element: div, name: customer[f.key].toLowerCase() });
+            }
+
+          } else {
+            containerPending.appendChild(div);
+            pendingItems.push({ element: div, name: customer[f.key].toLowerCase() });
+          }
+
+        } catch (err) {
+          console.error(`Error fetching folder ${f.id} data for customer ${customer[f.key]}`, err);
+        }
+      }
+
+      // Search functionality
+      function addSearch(input, items, container, noResultClass) {
+        input.addEventListener('input', () => {
+          const query = input.value.toLowerCase();
+          let anyVisible = false;
+
+          items.forEach(item => {
+            if (item.name.includes(query)) {
+              item.element.style.display = 'flex';
+              anyVisible = true;
+            } else {
+              item.element.style.display = 'none';
+            }
+          });
+
+          let noResultMsg = modal.querySelector(`.${noResultClass}`);
+          if (!anyVisible) {
+            if (!noResultMsg) {
+              noResultMsg = document.createElement('p');
+              noResultMsg.className = noResultClass;
+              noResultMsg.innerText = '⚠️ No companies found';
+              noResultMsg.style.cssText = `
+                margin: 10px 0;
+    color: ;
+    font-style: italic;
+    white-space: nowrap;   /* ✅ Keeps text in single line */
+    overflow: hidden;      /* Prevents breaking */
+    text-overflow: ellipsis; /* Adds ... if too long */
+              `;
+              container.appendChild(noResultMsg);
+            }
+          } else {
+            if (noResultMsg) noResultMsg.remove();
+          }
+        });
+      }
+
+      addSearch(approvedSearchBox, approvedItems, containerApproved, 'no-results-approved');
+      addSearch(pendingSearchBox, pendingItems, containerPending, 'no-results-pending');
+
+    } catch (err) {
+      console.error('Error fetching corporate customers', err);
+    }
+  });
+});
+
+// Close modals
+document.querySelectorAll('.close').forEach(span => {
+  span.addEventListener('click', () => {
+    document.getElementById(span.dataset.target).style.display = 'none';
+  });
+});
+window.addEventListener('click', e => {
+  document.querySelectorAll('.modal').forEach(modal => {
+    if(e.target === modal) modal.style.display = 'none';
+  });
+});
+
+// Theme toggle
+document.getElementById('light-mode').addEventListener('change', () => document.body.classList.remove('dark-mode'));
+document.getElementById('dark-mode').addEventListener('change', () => document.body.classList.add('dark-mode'));
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const modalReports = document.querySelector("#modal-reports .modal-content");
+
+  // Search bar
+  const searchBar = document.createElement("input");
+  searchBar.type = "text";
+  searchBar.placeholder = "🔎 Search company...";
+  searchBar.style.cssText =
+    "width: 90%; padding: 8px; margin: 10px auto; display: block; border: 1px solid #ccc; border-radius: 5px;";
+  modalReports.insertBefore(searchBar, modalReports.children[2]);
+
+  // Container for company folders
+  const container = document.createElement("div");
+  container.id = "reports-folder-container";
+  container.style.cssText =
+    "display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 20px;";
+  modalReports.insertBefore(container, modalReports.querySelector("footer"));
+
+  // Toast container
+  const toast = document.createElement("div");
+  toast.id = "toast";
+  toast.style.cssText = `
+    position: fixed; 
+    bottom: 20px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    background: #333; 
+    color: #fff; 
+    padding: 15px 20px; 
+    border-radius: 8px; 
+    display: none; 
+    z-index: 9999; 
+    text-align:center;
+  `;
+  document.body.appendChild(toast);
+
+  function showToast(message, withActions = false, onConfirm = null) {
+    toast.innerHTML = message;
+
+    if (withActions) {
+      const btnYes = document.createElement("button");
+      const btnNo = document.createElement("button");
+
+      btnYes.textContent = "Yes";
+      btnNo.textContent = "No";
+
+      [btnYes, btnNo].forEach((btn) => {
+        btn.style.cssText =
+          "margin: 5px; padding: 5px 10px; border:none; border-radius:5px; cursor:pointer;";
+      });
+      btnYes.style.background = "#28a745"; // green
+      btnNo.style.background = "#dc3545"; // red
+      btnYes.style.color = btnNo.style.color = "#fff";
+
+      toast.appendChild(document.createElement("br"));
+      toast.appendChild(btnYes);
+      toast.appendChild(btnNo);
+
+      btnYes.onclick = () => {
+        toast.style.display = "none";
+        if (onConfirm) onConfirm(true);
+      };
+      btnNo.onclick = () => {
+        toast.style.display = "none";
+        if (onConfirm) onConfirm(false);
+      };
+    }
+
+    toast.style.display = "block";
+  }
+
+  let companies = [];
+
+  // Render companies
+  function renderCompanies(filter = "") {
+    container.innerHTML = "";
+    companies
+      .filter((c) =>
+        c.company_name.toLowerCase().includes(filter.toLowerCase())
+      )
+      .forEach((c) => {
+        const folderDiv = document.createElement("div");
+        folderDiv.className = "company-folder";
+        folderDiv.style.cssText =
+          "position: relative; text-align: center; width: 100px;";
+
+        folderDiv.innerHTML = `
+          <img class="folder-img" src="assets/document.png" alt="folder" style="width:64px; height:64px; cursor:pointer;">
+          <p class="folder-name" style="font-size: 12px; word-wrap: break-word; cursor:pointer;">${c.company_name}</p>
+          <span class="delete-icon" style="position:absolute; top:0; right:0; color:red; cursor:pointer; font-weight:bold;">✖</span>
+        `;
+
+        // ✅ Save both response_id and company_name when folder is clicked
+        function handleFolderClick() {
+          localStorage.setItem("selected_response_id", c.response_id);
+          localStorage.setItem("selected_company_name", c.company_name); // ✅ company name
+          window.location.href = "Reports/booklet.html";
+        }
+
+        folderDiv.querySelector(".folder-img").addEventListener("click", handleFolderClick);
+        folderDiv.querySelector(".folder-name").addEventListener("click", handleFolderClick);
+
+        // Delete event (custom toast confirmation)
+        folderDiv
+          .querySelector(".delete-icon")
+          .addEventListener("click", async (e) => {
+            e.stopPropagation();
+
+            showToast(`Do you want to delete "${c.company_name}"?`, true, async (confirmed) => {
+              if (confirmed) {
+                try {
+                  const res = await fetch(
+                    `http://localhost:3000/api/reports/${c.response_id}`,
+                    { method: "DELETE" }
+                  );
+                  if (res.ok) {
+                    showToast(`✅ ${c.company_name} deleted successfully`);
+                    loadReports(); // refresh list
+                  } else {
+                    showToast("❌ Failed to delete");
+                  }
+                } catch (err) {
+                  console.error("Delete error:", err);
+                  showToast("❌ Error deleting company");
+                }
+              }
+            });
+          });
+
+        container.appendChild(folderDiv);
+      });
+  }
+
+  // Fetch from API
+  async function loadReports() {
+    try {
+      const res = await fetch("http://localhost:3000/api/reports");
+      companies = await res.json();
+      renderCompanies(searchBar.value);
+    } catch (err) {
+      console.error("Error loading reports:", err);
+    }
+  }
+
+  // Initial load
+  loadReports();
+
+  // Auto refresh every 10 seconds
+  setInterval(loadReports, 10000);
+
+  // Search event
+  searchBar.addEventListener("input", (e) => {
+    renderCompanies(e.target.value);
+  });
+});
+
+
+
+  document.getElementById('Booklet-form').addEventListener('click', () => {
+    window.location.href = 'Booklet/index.html'; // target page
+  });
+
+
+</script>
+
+</body>
+</html>
